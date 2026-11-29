@@ -200,12 +200,12 @@ class StatFreinageController extends Controller
         return response()->streamDownload(function () use ($courses) {
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, ['Code', 'Rame', 'SV', 'SA', 'Date', 'Heure', 'Matricule', 'Conducteur', 'Voie', 'Nombre FU', 'Nombre patin', 'Nombre gong', 'Nombre klaxon', 'Type freinage', 'Vitesse', 'Heure freinage', 'Interstation', 'Details'], ';');
+            fputcsv($handle, ['Code', 'Rame', 'SV', 'SA', 'Date', 'Heure', 'Matricule', 'Conducteur', 'Voie', 'Nombre FU', 'Nombre patin', 'Nombre gong', 'Nombre klaxon', 'Type freinage', 'Interstation', 'Details', 'Vitesse', 'Heure freinage'], ';');
             foreach ($courses as $course) {
                 $base = [$course->code !== null ? str_pad($course->code, 4, '0', STR_PAD_LEFT) : '', $course->RAME, $course->SV, $course->SA, optional($course->ladate)->format('d/m/Y'), $course->heure, $course->matricule, trim(($course->conducteur->nom ?? '') . ' ' . ($course->conducteur->prenom ?? '')), $course->enveloppe->voie ?? '', $course->FU, $course->patin, $course->gong, $course->klaxon];
                 $freinages = $course->freinages->sortBy('id');
                 if ($freinages->isEmpty()) { fputcsv($handle, array_merge($base, array_fill(0, 5, '')), ';'); continue; }
-                foreach ($freinages as $freinage) fputcsv($handle, array_merge($base, [$freinage->type, $freinage->vitesse, $freinage->heure, $freinage->interstation, $freinage->details]), ';');
+                foreach ($freinages as $freinage) fputcsv($handle, array_merge($base, [$freinage->type, $freinage->interstation, $freinage->details, $freinage->vitesse, $freinage->heure]), ';');
             }
             fclose($handle);
         }, 'freinages_' . now()->format('Y-m-d_His') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
