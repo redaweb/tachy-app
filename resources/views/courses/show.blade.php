@@ -370,7 +370,7 @@
                 </a>
 
                 <!-- Sélecteur enveloppe -->
-                @if(!$course->valide)
+                @if(!$course->valide || true)
                 <select onchange="changeEnveloppe({{ $course->idcourse }}, this.value); return false;"
                         class="form-control"
                         name="enveloppe"
@@ -387,11 +387,12 @@
 
                     @endforeach
                 </select>
-                @endif
                 <!-- Bouton enregistrer -->
                 <button class="btn btn-success" id="btn-enregistrer">
                     <i class="fas fa-save me-2"></i>Enregistrer
                 </button>
+                @endif
+                
             </div>
         </div>
     </div>
@@ -914,11 +915,7 @@
             resizable: false,
             dialogClass: "course-registration-dialog",
             position: { my: "center", at: "center", of: window },
-            buttons: {
-                "Fermer": function() {
-                    $(this).dialog("close");
-                }
-            },
+            
             close: function() {
                 // Réinitialiser le formulaire
                 $(this).find("form")[0].reset();
