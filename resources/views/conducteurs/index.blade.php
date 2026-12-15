@@ -5,9 +5,12 @@
 
 @section('actions')
 <div class="btn-group">
-    <a href="{{ route('conducteurs.create') }}" class="btn btn-primary">
-        <i class="fas fa-plus me-1"></i>Nouveau Conducteur
-    </a>
+    @if (auth()->user()->profil === 'ADMIN' || auth()->user()->profil === 'ladmin')
+        <a href="{{ route('conducteurs.create') }}" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Nouveau Conducteur
+        </a>
+    @endif
+
     <button type="button" class="btn btn-secondary" data-bs-toggle="collapse" data-bs-target="#filtersCollapse">
         <i class="fas fa-filter me-1"></i>Filtres
     </button>
