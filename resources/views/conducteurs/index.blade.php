@@ -248,11 +248,12 @@
                                        class="btn btn-info" title="Voir détails">
                                         <i class="fas fa-eye"></i>
                                     </a>
-                                    <a href="{{ route('conducteurs.edit', $conducteur->matricule) }}"
-                                       class="btn btn-warning" title="Modifier">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                    <form action="{{ route('conducteurs.destroy', $conducteur->matricule) }}"
+                                    @if (auth()->user()->profil === 'ADMIN' || auth()->user()->profil === 'ladmin')
+                                        <a href="{{ route('conducteurs.edit', $conducteur->matricule) }}"
+                                        class="btn btn-warning" title="Modifier">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('conducteurs.destroy', $conducteur->matricule) }}"
                                           method="POST" class="d-inline">
                                         @csrf
                                         @method('DELETE')
@@ -262,6 +263,9 @@
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
+                                    @endif
+
+
                                 </div>
                             </td>
                         </tr>
