@@ -75,6 +75,48 @@
         font-size: 1.1em;
     }
 
+    .conducteur-readonly-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 58px;
+        padding: 10px 14px;
+        background: #f8fafc;
+        border: 1px solid #dde5ef;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(40, 53, 147, 0.06);
+    }
+
+    .conducteur-readonly-card .conducteur-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        color: #fff;
+        background: var(--primary-color);
+        border-radius: 50%;
+    }
+
+    .conducteur-readonly-card .conducteur-content {
+        min-width: 0;
+    }
+
+    .conducteur-readonly-card .conducteur-name {
+        display: block;
+        color: #263238;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .conducteur-readonly-card .conducteur-matricule {
+        display: block;
+        margin-top: 3px;
+        color: #667085;
+        font-size: 0.9rem;
+    }
+
     .excess-badge {
         padding: 4px 12px;
         border-radius: 20px;
@@ -370,7 +412,7 @@
                 </a>
 
                 <!-- Sélecteur enveloppe -->
-                @if(!$course->valide || true)
+                @if(!$course->valide && (auth()->user()->profil=='user' || auth()->user()->profil === 'ADMIN' || auth()->user()->profil === 'ladmin'))
                 <select onchange="changeEnveloppe({{ $course->idcourse }}, this.value); return false;"
                         class="form-control"
                         name="enveloppe"
@@ -391,8 +433,32 @@
                 <button class="btn btn-success" id="btn-enregistrer">
                     <i class="fas fa-save me-2"></i>Enregistrer
                 </button>
+                @else
+                    <div class="mb-3">
+                        <span class="form-label mb-2">Conducteur</span>
+                        <div class="conducteur-readonly-card">
+                            <span class="conducteur-icon" aria-hidden="true">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <div class="conducteur-content">
+                                @if($conducteurSelectionne)
+                                    <span class="conducteur-name">
+                                        {{ $conducteurSelectionne->nom }} {{ $conducteurSelectionne->prenom }}
+                                    </span>
+                                    <span class="conducteur-matricule">
+                                        Matricule : {{ $conducteurSelectionne->matricule }}<br>
+                                        Rame : {{ $course->RAME ?? 'Non renseigné' }}
+                                    </span>
+                                @else
+                                    <span class="conducteur-name">Conducteur non identifié</span>
+                                    <span class="conducteur-matricule">
+                                        Matricule : {{ $course->matricule ?: 'Non renseigné' }}
+                                    </span>
+                                @endif
+                            </div>
+                        </div>
                 @endif
-                
+
             </div>
         </div>
     </div>
@@ -475,12 +541,15 @@
                         </span>
                         <span class="stat-value">{{ $enveloppeModel->nom ?? 'Non définie' }}</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-label">
-                            <i class="fas fa-arrows-alt-h"></i>Décalage
-                        </span>
-                        <span class="stat-value">{{ $dec ?? 0 }}</span>
-                    </div>
+                    @if (auth()->user()->profil === 'ADMIN')
+                        <div class="stat-item">
+                            <span class="stat-label">
+                                <i class="fas fa-arrows-alt-h"></i>Décalage
+                            </span>
+                            <span class="stat-value">{{ $dec ?? 0 }}</span>
+                        </div>
+                    @endif
+
                 </div>
             </div>
         </div>
@@ -915,7 +984,7 @@
             resizable: false,
             dialogClass: "course-registration-dialog",
             position: { my: "center", at: "center", of: window },
-            
+
             close: function() {
                 // Réinitialiser le formulaire
                 $(this).find("form")[0].reset();

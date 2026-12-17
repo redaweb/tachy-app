@@ -1279,8 +1279,13 @@ class CourseController extends Controller
                 ->orderBy('heure');
 
             // Filtrer selon le profil
-            if ($profil !== "ADMIN" && $profil !== "ladmin" && $profil !== "user") {
-                $query->where('valide', true);
+            // Filtrer selon le profil
+            if (!in_array($profil, ['ADMIN', 'ladmin', 'user'], true)) {
+                if (in_array($profil, ['DG', 'managerR'], true)) {
+                    $query->whereNotNull('idenveloppe');
+                } else {
+                    $query->where('valide', true);
+                }
             }
 
             $courses = $query->get();
