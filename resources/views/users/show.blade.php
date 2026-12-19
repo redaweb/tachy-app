@@ -42,7 +42,7 @@
                                 };
                             @endphp
                             <span class="badge bg-{{ $badgeClass }}">
-                                {{ $user->profil }}
+                                {{ config('profils.' . $user->profil, $user->profil) }}
                             </span>
                         </td>
                     </tr>

@@ -34,7 +34,7 @@
                         <option value="">Tous les profils</option>
                         @foreach($profils as $profil)
                             <option value="{{ $profil }}" {{ request('profil') == $profil ? 'selected' : '' }}>
-                                {{ $profil }}
+                                {{ config('profils.' . $profil, $profil) }}
                             </option>
                         @endforeach
                     </select>
@@ -102,7 +102,7 @@
                                 };
                             @endphp
                             <span class="badge bg-{{ $badgeClass }}">
-                                {{ $user->profil }}
+                                {{ config('profils.' . $user->profil, $user->profil) }}
                             </span>
                         </td>
                         <td>

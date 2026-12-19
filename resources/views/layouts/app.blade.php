@@ -109,7 +109,7 @@
                     <div class="d-flex align-items-center gap-2">
                         <i class="fas fa-user-circle"></i>
                         <span>{{ auth()->user()->nom ?? 'Utilisateur' }}</span>
-                        <span class="badge bg-secondary">{{ auth()->user()->profil ?? 'Profil' }}</span>
+                        <span class="badge bg-secondary">{{ config('profils.' . (auth()->user()->profil ?? ''), auth()->user()->profil ?? 'Profil') }}</span>
                         @php
                             $currentSite = session('site');
                             $sites = ['ALG' => 'Alger', 'ORN' => 'Oran', 'CST' => 'Constantine', 'SBA' => 'Sidi Bel Abbès', 'ORG' => 'Ouargla', 'STF' => 'Sétif', 'MGM' => 'Mostaganem'];

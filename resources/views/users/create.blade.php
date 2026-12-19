@@ -38,11 +38,9 @@
                         <select class="form-select @error('profil') is-invalid @enderror"
                                 id="profil" name="profil" required>
                             <option value="">Sélectionnez un profil</option>
-                            <option value="admin" {{ old('profil') == 'admin' ? 'selected' : '' }}>Admin</option>
-                            <option value="user" {{ old('profil') == 'user' ? 'selected' : '' }}>Utilisateur</option>
-                            <option value="DG" {{ old('profil') == 'DG' ? 'selected' : '' }}>Directeur Général</option>
-                            <option value="manager" {{ old('profil') == 'manager' ? 'selected' : '' }}>Manager</option>
-                            <option value="managerR" {{ old('profil') == 'managerR' ? 'selected' : '' }}>Manager Régional</option>
+                            @foreach(config('profils') as $code => $libelle)
+                                <option value="{{ $code }}" {{ old('profil') == $code ? 'selected' : '' }}>{{ $libelle }}</option>
+                            @endforeach
 
                         </select>
                         @error('profil')
