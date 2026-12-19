@@ -112,7 +112,7 @@
                         <span class="badge bg-secondary">{{ config('profils.' . (auth()->user()->profil ?? ''), auth()->user()->profil ?? 'Profil') }}</span>
                         @php
                             $currentSite = session('site');
-                            $sites = ['ALG' => 'Alger', 'ORN' => 'Oran', 'CST' => 'Constantine', 'SBA' => 'Sidi Bel Abbès', 'ORG' => 'Ouargla', 'STF' => 'Sétif', 'MGM' => 'Mostaganem'];
+                            $sites = config('sites');
                             $siteLabel = $sites[$currentSite] ?? $currentSite ?? 'Non défini';
                         @endphp
                         @if(auth()->user()->profil === 'ADMIN' || auth()->user()->profil === 'DG')

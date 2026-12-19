@@ -50,11 +50,7 @@
                         <th>Site</th>
                         <td>
                             @if($user->site)
-                                @php
-                                    $sites = ['ALG' => 'Alger', 'ORN' => 'Oran', 'CST' => 'Constantine',
-                                             'SBA' => 'Sidi Bel Abbès', 'ORG' => 'Ouargla',
-                                             'STF' => 'Sétif', 'MGM' => 'Mostaganem'];
-                                @endphp
+                                @php($sites = config('sites'))
                                 {{ $sites[$user->site] ?? $user->site }} ({{ $user->site }})
                             @else
                                 <span class="text-muted">Non défini</span>

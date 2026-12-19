@@ -49,11 +49,7 @@
                 <select class="form-select @error('site') is-invalid @enderror"
                                 id="site" name="site">
                             <option value="">Sélectionnez un site</option>
-                            @php
-                                $sites = ['ALG' => 'Alger', 'ORN' => 'Oran', 'CST' => 'Constantine',
-                                         'SBA' => 'Sidi Bel Abbès', 'ORG' => 'Ouargla',
-                                         'STF' => 'Sétif', 'MGM' => 'Mostaganem'];
-                            @endphp
+                            @php($sites = config('sites'))
                             @foreach($sites as $code => $label)
                                 <option value="{{ $code }}" {{ old('site', $conducteur->site ?? '') == $code ? 'selected' : '' }}>
                                     {{ $label }} ({{ $code }})

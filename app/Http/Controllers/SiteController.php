@@ -13,7 +13,7 @@ class SiteController extends Controller
     public function setSite(Request $request)
     {
         $request->validate([
-            'site' => 'required|string|in:ALG,ORN,CST,SBA,ORG,STF,MGM'
+            'site' => 'required|string|in:' . implode(',', array_keys(config('sites')))
         ]);
 
         Session::put('site', $request->site);

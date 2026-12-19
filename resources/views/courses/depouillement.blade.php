@@ -416,15 +416,7 @@
 
         <div class="villes-grid">
             @php
-                $villesList = [
-                    'ALG' => 'Alger',
-                    'ORN' => 'Oran',
-                    'CST' => 'Constantine',
-                    'SBA' => 'Sidi Bel Abbès',
-                    'ORG' => 'Ouargla',
-                    'STF' => 'Sétif',
-                    'MST' => 'Mostaganem'
-                ];
+                $villesList = config('sites');
             @endphp
             @foreach($villesList as $c => $n)
                 <div class="ville-badge {{ $ville == $c ? 'active' : '' }}">

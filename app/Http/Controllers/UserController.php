@@ -67,9 +67,7 @@ class UserController extends Controller
         $profils = User::distinct()->pluck('profil');
 
         // Sites disponibles
-        $sites = ['ALG' => 'Alger', 'ORN' => 'Oran', 'CST' => 'Constantine',
-                 'SBA' => 'Sidi Bel Abbès', 'ORG' => 'Ouargla',
-                 'STF' => 'Sétif', 'MGM' => 'Mostaganem'];
+        $sites = config('sites');
 
         return view('users.index', compact('users', 'profils', 'sites'));
     }
