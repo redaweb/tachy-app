@@ -1095,7 +1095,7 @@ class CourseController extends Controller
                 ->update([
                     'heure' => $parcours[$nbparcours]['heure_depart']
                 ]);
-
+            $parcours[$nbparcours]['temps_echange'] = gmdate('H:i:s', $parcours[$nbparcours]['temps_echange']);
             $ecart = proche($pointcourses,$env[$quelenv]->matrice[$i]['x'],$prec);
             $parcours[$nbparcours]['difference'] = $ecart-$prec;
             if(abs($ecart-$prec)<=50) $prec=$ecart;
